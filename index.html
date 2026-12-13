@@ -81,11 +81,12 @@ header nav button.on{color:var(--ink);background:var(--pan2)}
 <section class="tiles">
 <button class="tile" data-mode="new"><b>Đề mới</b><span>20 câu ngẫu nhiên từ cả hai bài, ưu tiên câu chưa gặp, xem đáp án ngay</span></button>
 <button class="tile" data-mode="nc"><b id="cNC">0</b><span>Câu nâng cao: tình huống nhiều nhận định I–IV, chọn tổ hợp đúng</span></button>
+<button class="tile" data-mode="basic"><b id="cBasic">0</b><span>Ôn kiến thức nền: câu cơ bản một đáp án, không dùng trong đề thi thử</span></button>
 <button class="tile" data-mode="wrong"><b id="cWrong">0</b><span>Câu đang sai — ôn lại riêng</span></button>
 <button class="tile" data-mode="saved"><b id="cSaved">0</b><span>Câu đã lưu để ôn</span></button>
 <button class="tile" data-v2="prog"><b id="cCov">0%</b><span>Đã gặp trong ngân hàng câu hỏi</span></button>
 </section>
-<section class="topics"><h2>Đề mẫu</h2><p class="mut" style="margin:-6px 0 12px">Mỗi đề có bộ câu cố định, đã xáo trộn; làm lại vẫn ra đúng đề đó. Số câu mỗi đề theo ô "Số câu" ở trên. Ô xanh là đề đã đạt.</p>
+<section class="topics"><h2>Đề mẫu</h2><p class="mut" style="margin:-6px 0 12px">Thi thử và đề mẫu chỉ gồm câu nâng cao (khoảng 85%) và câu tính toán (khoảng 15%); câu cơ bản ôn riêng ở mục "Ôn kiến thức nền". Mỗi đề có bộ câu cố định, đã xáo trộn; làm lại vẫn ra đúng đề đó. Số câu mỗi đề theo ô "Số câu" ở trên. Ô xanh là đề đã đạt.</p>
 <h3 style="font-size:17px;margin:10px 0 8px">Bài 1 · 60 phút</h3><div class="des" id="de1"></div>
 <h3 style="font-size:17px;margin:18px 0 8px">Bài 2 · 90 phút</h3><div class="des" id="de2"></div></section>
 <style>.des{display:grid;grid-template-columns:repeat(auto-fill,minmax(74px,1fr));gap:8px}.des button{display:flex;flex-direction:column;align-items:center;gap:0;padding:8px 4px;font-weight:700}.des small{font-weight:400;font-size:12px}.des .ok{background:rgba(79,193,198,.3)}.des .no{background:rgba(232,69,44,.3)}</style>
@@ -234,7 +235,7 @@ function topics(){const m={};QB.forEach(q=>{const k=q.b+'|'+q.t;(m[k]=m[k]||[]).
 function renderHome(){
  $('#n1').max=B1.length;$('#n2').max=B2.length;$('#n1').value=st.n1;$('#n2').value=st.n2;
  $('#bankinfo').textContent=`Ngân hàng: ${QB.length} câu (Bài 1: ${B1.length}, Bài 2: ${B2.length}).`;
- $('#cNC').textContent=QB.filter(isNC).length;$('#cWrong').textContent=Object.keys(st.wrong).length;$('#cSaved').textContent=Object.keys(st.saved).length;
+ $('#cNC').textContent=QB.filter(isNC).length;$('#cBasic').textContent=QB.filter(isBasic).length;$('#cWrong').textContent=Object.keys(st.wrong).length;$('#cSaved').textContent=Object.keys(st.saved).length;
  $('#cCov').textContent=Math.round(QB.filter(q=>st.seen[q.id]).length/QB.length*100)+'%';
  renderDes();
  $('#topics').innerHTML=Object.entries(topics()).map(([k,qs])=>{const [b,t]=k.split('|');const s=qs.filter(q=>st.seen[q.id]).length;
@@ -299,8 +300,9 @@ function renderProg(){
 const rng=s=>()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
 const isNC=q=>/^nc-/.test(q.pk),isCalc=q=>q.pk==='th2026';
 function split(pool,n,take){const nc=pool.filter(isNC),calc=pool.filter(isCalc),rest=pool.filter(q=>!isNC(q)&&!isCalc(q));
- const a=Math.min(nc.length,Math.round(n*.8)),c=Math.min(calc.length,Math.max(Math.round(n*.15),n-a-rest.length));
+ const c0=Math.min(calc.length,Math.round(n*.15)),a=Math.min(nc.length,n-c0),c=Math.min(calc.length,n-a);
  return [...take(nc,a),...take(calc,c),...take(rest,Math.max(0,n-a-c))]}
+const isBasic=q=>!isNC(q)&&!isCalc(q);
 function seeded(pool,n,seed){const r=rng(seed*7919+n),sh=x=>{const a=[...x].sort((p,q)=>p.id<q.id?-1:1);for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
  return sh(split(pool,n,(x,k)=>sh(x).slice(0,k)))}
 function renderDes(){st.de=st.de||{};[1,2].forEach(b=>{const pool=b===1?B1:B2,n=Math.min(st['n'+b],pool.length),N=b===1?40:30;
@@ -313,6 +315,7 @@ function exam(b){const inp=$('#n'+b),pool=b===1?B1:B2;let n=Math.max(5,Math.min(
 function mode(m){
  if(m==='new'){const go=()=>start({title:'Đề mới',qs:mixPick(QB,20),again:go});go()}
  if(m==='nc'){const qs=QB.filter(isNC);const go=()=>start({title:'Câu nâng cao',qs:shuf(qs),again:go});go()}
+ if(m==='basic'){const qs=QB.filter(isBasic);const go=()=>start({title:'Ôn kiến thức nền',qs:shuf(qs),again:go});go()}
  if(m==='wrong'){const qs=Object.keys(st.wrong).map(i=>byId[i]).filter(Boolean);if(qs.length)start({title:'Ôn câu sai',qs:shuf(qs),again:()=>mode('wrong')})}
  if(m==='saved'){const qs=Object.keys(st.saved).map(i=>byId[i]).filter(Boolean);if(qs.length)start({title:'Câu đã lưu',qs:shuf(qs),again:()=>mode('saved')})}
 }
