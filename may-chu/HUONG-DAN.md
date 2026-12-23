@@ -12,9 +12,10 @@ Làm một lần, khoảng 5 phút, bằng tài khoản Google của chủ trang
 
 ## Quy tắc tính
 
-- Mỗi bài thi thử hoặc đề mẫu đạt, từ 40 câu trở lên, được cộng 1. Mỗi đề mẫu chỉ tính một lần cho mỗi tên.
+- Đạt theo khoản 1 Điều 30 Thông tư 06/2025/TT-BTP (sửa đổi bởi Thông tư 17/2026/TT-BTP): dự đủ 02 bài, Bài 1 đúng từ 50% và Bài 2 đúng từ 70% số câu. Mỗi kỳ đạt được cộng 1.
+- Thi riêng từng bài và đề mẫu chỉ để luyện, không tính.
 - Bằng điểm thì ai tới số đó trước xếp trên.
 - Cùng một tên trên nhiều máy được cộng chung (không phân biệt chữ hoa, chữ thường).
-- Trang không có mật khẩu nên không ngăn được người khác dùng trùng tên hoặc cố ý gửi điểm giả. Xóa dòng trong trang tính "Dat" là bảng xếp hạng bớt bài đó.
+- Trang không có mật khẩu nên không ngăn được người khác dùng trùng tên hoặc cố ý gửi điểm giả. Xóa dòng trong trang tính "KyDat" là bảng xếp hạng bớt kỳ đó.
 
 Sửa `Code.gs` thì phải vào **Triển khai > Quản lý các tùy chọn triển khai**, sửa bản đang có và chọn **Phiên bản mới**; địa chỉ giữ nguyên.

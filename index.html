@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Ôn tập công chứng</title>
 <meta name="description" content="Luyện thi trắc nghiệm kiểm tra kết quả tập sự hành nghề công chứng, mỗi câu có giải thích và căn cứ điều luật.">
-<meta name="claude:search" content="Ứng dụng luyện thi trắc nghiệm kiểm tra kết quả tập sự hành nghề công chứng, với ngân hàng câu hỏi có căn cứ điều luật. Người dùng thi thử Bài 1 và Bài 2 có đồng hồ, làm đề mẫu, luyện theo nhóm chủ đề, ghi nháp Đúng/Sai cho từng nhận định, ôn câu sai và xem tiến độ. Giao diện nền trắng, mảng xanh mực bút và hồng, có dấu đỏ khi đạt và bảng xếp hạng số bài thi đạt; có chế độ tối.">
+<meta name="claude:search" content="Ứng dụng luyện thi trắc nghiệm kiểm tra kết quả tập sự hành nghề công chứng, với ngân hàng câu hỏi có căn cứ điều luật. Người dùng thi thử cả kỳ gồm hai bài có đồng hồ, làm đề mẫu, luyện theo nhóm chủ đề, ghi nháp Đúng/Sai cho từng nhận định, ôn câu sai và xem tiến độ. Giao diện nền trắng, mảng xanh mực bút và hồng, có dấu đỏ khi đạt và bảng xếp hạng số kỳ kiểm tra đạt; có chế độ tối.">
 <script>try{const t=localStorage.getItem('otcc_nen');if(t)document.documentElement.dataset.nen=t}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
@@ -71,11 +71,11 @@ main.khung{padding-top:36px;padding-bottom:64px}
 .bai dl{display:grid;gap:4px;margin:0}
 .bai dl div{display:flex;justify-content:space-between;gap:12px;border-top:1px solid color-mix(in srgb,currentColor 28%,transparent);padding-top:5px}
 .bai dd{margin:0;font-weight:600;text-align:right}
-.bai .lam{display:flex;gap:12px;align-items:end;margin-top:auto}
-.bai label{display:grid;gap:4px;font-size:14px}
-.bai .oso{background:transparent;border-color:color-mix(in srgb,currentColor 55%,transparent)}
-.bai .nut{flex:1;background:var(--o1-chu);color:var(--o1)}.bai .hai .nut{background:var(--o2-chu);color:var(--o2)}
-.bai :focus-visible{outline-color:currentColor}
+.bai .nut{grid-column:1/-1;border-radius:0;min-height:62px;font-size:18px;background:var(--muc);color:var(--nen)}
+.bai .nut:hover{background:var(--but);color:var(--tren-but)}
+.bai .nut:focus-visible{outline-offset:-6px;outline-color:currentColor}
+.rieng{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:6px 14px;align-items:center;padding:14px 0;border-bottom:1px solid var(--ke)}
+.rieng label{display:flex;gap:8px;align-items:center;font-size:14px;color:var(--nhat)}
 .oso{width:74px;min-height:46px;border:1.5px solid var(--ke);border-radius:6px;background:var(--giay);padding:6px 10px;font-size:16px}
 .hang{padding:0;margin:14px 0 0;list-style:none;border-top:2px solid var(--muc)}
 .hang li{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:8px;align-items:center;min-height:46px;border-bottom:1px solid var(--ke);padding:6px 4px 6px 0}
@@ -188,6 +188,7 @@ dialog .dieu{margin-top:0}
 .condau{width:190px;height:190px;color:var(--dau);transform:rotate(-11deg)}
 .condau.dong{animation:dongdau .32s cubic-bezier(.2,.9,.3,1) both .25s}
 @keyframes dongdau{from{opacity:0;transform:rotate(-4deg) scale(1.7)}to{opacity:1;transform:rotate(-11deg) scale(1)}}
+.bang.hep{max-width:460px;margin-top:14px}.bang.hep>div{grid-template-columns:minmax(0,1fr) auto}
 .bang{border-bottom:1px solid var(--ke)}
 .bang>div{display:grid;grid-template-columns:minmax(0,1fr) 160px 72px;gap:16px;align-items:center;padding:10px 0;border-top:1px solid var(--ke)}
 .xem{border-top:1px solid var(--ke)}
@@ -217,7 +218,7 @@ code{font-size:.92em;background:var(--chim);padding:1px 4px;border-radius:3px;ov
 .menu button{flex:1;flex-direction:column;justify-content:center;gap:2px;padding:7px 2px;font-size:12px;min-height:58px;border-bottom:0}
 .menu button.on{border-top-color:var(--but)}.menu svg{display:block}
 .danglam .menu,.danglam .dau{display:none}
-.bai{grid-template-columns:1fr}.bai>div{padding:20px 18px;gap:14px}.bai h2{min-height:0;font-size:21px}
+.bai{grid-template-columns:1fr}.bai>div{padding:20px 18px;gap:14px}.rieng{grid-template-columns:minmax(0,1fr) auto}.rieng>div{grid-column:1/-1}.bai h2{min-height:0;font-size:21px}
 .viec{grid-template-columns:repeat(3,minmax(0,1fr))}.viec>*{padding:12px 10px 4px 0}.viec>*+*{padding-left:12px}.viec>:first-child{grid-column:1/-1;border-bottom:1px solid var(--ke);padding-bottom:12px}.viec>:nth-child(2){border-left:0;padding-left:0}.viec b{font-size:28px}
 .muc{margin-top:38px}.muc>header label{margin-left:0}
 .des{grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:8px}.des button{min-height:80px;padding:8px 10px}.des svg{width:28px;height:28px;right:5px;top:6px}
@@ -261,16 +262,15 @@ main#v-quiz{padding:0 0 calc(84px + env(safe-area-inset-bottom))}
 <div class="tiep" id="tiep" hidden><div><h3 id="tiepten"></h3><p class="phu nho" id="tiepct"></p></div><button class="nut chinh" id="lamtiep">Làm tiếp</button><button class="lien" id="bobai">Bỏ bài này</button></div>
 <div class="mo">
 <section>
-<h1>Thi thử như phòng thi thật</h1>
-<p class="phu van">Hai bài trắc nghiệm trên máy theo Thông tư 17/2026/TT-BTP. Hết giờ tự nộp, xong bài có giải thích và căn cứ điều luật cho từng câu.</p>
+<h1>Thi thử kỳ kiểm tra tập sự</h1>
+<p class="phu van">Làm Bài 1 rồi Bài 2 như kỳ kiểm tra thật. Chỉ đạt khi dự đủ hai bài và mỗi bài đều đạt tỷ lệ yêu cầu (khoản 1 Điều 30 Thông tư 06/2025/TT-BTP, sửa đổi bởi Thông tư 17/2026/TT-BTP).</p>
 <div class="bai">
-<div><h2>Bài 1: Pháp luật công chứng và pháp luật liên quan</h2><dl><div><dt>Thời gian</dt><dd>60 phút</dd></div><div><dt>Điểm đạt</dt><dd>từ 50% số câu</dd></div><div><dt>Ngân hàng</dt><dd id="nh1"></dd></div></dl>
-<div class="lam"><label>Số câu <input class="oso so" id="n1" type="number" min="5" inputmode="numeric"></label><button class="nut" data-exam="1">Thi Bài 1</button></div></div>
-<div class="hai"><h2>Bài 2: Kỹ năng hành nghề công chứng</h2><dl><div><dt>Thời gian</dt><dd>90 phút</dd></div><div><dt>Điểm đạt</dt><dd>từ 70% số câu</dd></div><div><dt>Ngân hàng</dt><dd id="nh2"></dd></div></dl>
-<div class="lam"><label>Số câu <input class="oso so" id="n2" type="number" min="5" inputmode="numeric"></label><button class="nut" data-exam="2">Thi Bài 2</button></div></div>
+<div><h2>Bài 1: Pháp luật công chứng và pháp luật liên quan</h2><dl><div><dt>Thời gian</dt><dd>60 phút</dd></div><div><dt>Yêu cầu</dt><dd>đúng từ 50% số câu</dd></div><div><dt>Số câu</dt><dd>40</dd></div></dl></div>
+<div class="hai"><h2>Bài 2: Kỹ năng hành nghề công chứng</h2><dl><div><dt>Thời gian</dt><dd>90 phút</dd></div><div><dt>Yêu cầu</dt><dd>đúng từ 70% số câu</dd></div><div><dt>Số câu</dt><dd>40</dd></div></dl></div>
+<button class="nut" id="vaoky">Vào kỳ kiểm tra</button>
 </div>
 </section>
-<aside><h2>Bảng xếp hạng</h2><p class="phu nho">Xếp theo số bài thi đạt</p>
+<aside><h2>Bảng xếp hạng</h2><p class="phu nho">Xếp theo số kỳ kiểm tra đạt</p>
 <ol class="hang" id="hang"></ol><p class="phu nho" id="hangtin" style="margin-top:10px"></p>
 <div class="toila"><span id="toiten"></span><button class="lien" id="doiten"></button></div></aside>
 </div>
@@ -278,7 +278,12 @@ main#v-quiz{padding:0 0 calc(84px + env(safe-area-inset-bottom))}
 <div><b class="so" id="cCov"></b><div class="thanh"><i id="covbar"></i></div><span class="phu nho" id="covct"></span></div>
 <button data-mode="wrong"><b class="so" id="cWrong"></b><span>Ôn câu đang sai</span></button>
 <button data-mode="saved"><b class="so" id="cSaved"></b><span>Ôn câu đã lưu</span></button>
-<button data-v="de"><b class="so" id="cDe"></b><span>Đề mẫu đã đạt</span></button>
+<button data-v="de"><b class="so" id="cDe"></b><span>Đề mẫu đạt tỷ lệ</span></button>
+</div></section>
+<section class="muc"><header><h2>Thi riêng từng bài</h2><span class="phu nho">Có đồng hồ, để luyện; không tính vào bảng xếp hạng</span></header>
+<div style="border-top:1px solid var(--ke)">
+<div class="rieng"><div><h3>Bài 1, 60 phút</h3><span class="phu" id="nh1"></span></div><label>Số câu <input class="oso so" id="n1" type="number" min="5" inputmode="numeric"></label><button class="nut vien" data-exam="1">Thi Bài 1</button></div>
+<div class="rieng"><div><h3>Bài 2, 90 phút</h3><span class="phu" id="nh2"></span></div><label>Số câu <input class="oso so" id="n2" type="number" min="5" inputmode="numeric"></label><button class="nut vien" data-exam="2">Thi Bài 2</button></div>
 </div></section>
 <section class="muc"><header><h2>Luyện tập, xem đáp án ngay</h2><label class="phu nho">Mỗi lượt <select id="moi"><option value="20">20 câu</option><option value="40">40 câu</option><option value="100">100 câu</option><option value="0">Tất cả</option></select></label></header>
 <div class="luyen">
@@ -292,7 +297,7 @@ main#v-quiz{padding:0 0 calc(84px + env(safe-area-inset-bottom))}
 
 <main id="v-de" class="khung" hidden>
 <h1>Đề mẫu</h1>
-<p class="phu van" style="margin-top:8px">Mỗi đề có bộ câu cố định, làm lại vẫn ra đúng đề đó. Khoảng 85% câu nâng cao, 15% câu tính toán. Ô đề ghi điểm cao nhất của bạn; đề đã đạt được đóng dấu đỏ.</p>
+<p class="phu van" style="margin-top:8px">Mỗi đề có bộ câu cố định, làm lại vẫn ra đúng đề đó. Khoảng 85% câu nâng cao, 15% câu tính toán. Ô đề ghi điểm cao nhất của bạn; đề đạt tỷ lệ yêu cầu của bài đó có dấu đỏ. Đề mẫu để luyện từng bài, không tính vào bảng xếp hạng.</p>
 <div class="loc"><div class="chon" id="debai"><button data-b="1">Bài 1, 60 phút</button><button data-b="2">Bài 2, 90 phút</button></div><span class="phu nho" id="dect"></span></div>
 <div class="des" id="des"></div>
 </main>
@@ -321,7 +326,7 @@ main#v-quiz{padding:0 0 calc(84px + env(safe-area-inset-bottom))}
 </main>
 <dialog id="hop"><h2 id="hopten"></h2><p id="hopnd"></p><div class="dieu"><button class="nut chinh" id="hopco"></button><button class="nut vien" id="hopko"></button></div></dialog>
 
-<dialog id="hoten"><form method="dialog" id="ften"><h2>Tên của bạn</h2><p>Mỗi bài thi đạt sẽ được cộng cho tên này trên bảng xếp hạng. Ai mở trang cũng thấy tên, nên có thể dùng biệt danh.</p>
+<dialog id="hoten"><form method="dialog" id="ften"><h2>Tên của bạn</h2><p>Mỗi kỳ kiểm tra đạt (đủ cả hai bài) được cộng 1 cho tên này trên bảng xếp hạng. Ai mở trang cũng thấy tên, nên có thể dùng biệt danh.</p>
 <label for="oten" class="nho">Tên hiển thị, 2 đến 30 ký tự</label><input class="tim" style="width:100%;max-width:none;margin:6px 0 4px" id="oten" maxlength="30" autocomplete="nickname"><p class="nho" id="tenloi" style="color:var(--sai);margin:0 0 14px;min-height:1.5em" role="alert"></p>
 <div class="dieu"><button class="nut chinh" type="submit">Lưu tên</button><button class="nut vien" type="button" id="bosau">Để sau</button></div></form></dialog>
 
@@ -329,7 +334,7 @@ main#v-quiz{padding:0 0 calc(84px + env(safe-area-inset-bottom))}
 <main id="v-prog" class="khung" hidden></main>
 <main id="v-about" class="khung" hidden>
 <h1>Căn cứ và bộ câu hỏi</h1><div class="van">
-<p>Cấu trúc thi theo Thông tư 17/2026/TT-BTP (sửa đổi Thông tư 06/2025/TT-BTP, hiệu lực Chương II từ 16/11/2026): 02 bài trắc nghiệm trên máy; Bài 1 (pháp luật công chứng, chứng thực, Quy tắc đạo đức và pháp luật liên quan) 60 phút, đạt từ 50% số câu; Bài 2 (kỹ năng hành nghề) 90 phút, đạt từ 70% số câu. Thông tư không quy định số câu mỗi bài nên app cho chỉnh.</p>
+<p>Cấu trúc thi theo Thông tư 17/2026/TT-BTP (sửa đổi Thông tư 06/2025/TT-BTP, hiệu lực Chương II từ 16/11/2026): 02 bài trắc nghiệm trên máy; Bài 1 (pháp luật công chứng, chứng thực, Quy tắc đạo đức và pháp luật liên quan) 60 phút, đạt từ 50% số câu; Bài 2 (kỹ năng hành nghề) 90 phút, đạt từ 70% số câu. Thí sinh chỉ đạt yêu cầu của kỳ kiểm tra khi dự đủ 02 bài và cả hai bài đều đạt (khoản 1 Điều 30). Thông tư không quy định số câu mỗi bài; kỳ thi thử ở đây đặt 40 câu mỗi bài.</p>
 <p><b>Mốc áp dụng:</b> câu hỏi soạn theo pháp luật áp dụng từ 01/01/2027: Luật Công chứng 2024 đã sửa đổi bởi Luật 04/2026/QH16 và NĐ 104/2025/NĐ-CP đã sửa đổi bởi NĐ 413/2026/NĐ-CP. Luật Đất đai, Nhà ở, Kinh doanh BĐS mới (thông qua 21/11/2026) có hiệu lực 01/7/2027 và Luật Hộ tịch 2026 có hiệu lực 01/3/2027: trước các mốc đó vẫn áp dụng luật hiện hành. App không ra câu về con số phí công chứng vì mức phí đang điều chỉnh tạm thời.</p>
 <h2>Văn bản đã dùng</h2>
 <ul>
@@ -388,7 +393,7 @@ const LCC='Luật Công chứng 2024',BL='BLDS 2015',HN='Luật HN&GĐ 2014',NO=
 // ĐỊA CHỈ MÁY CHỦ GHI ĐIỂM: dán địa chỉ Web app của Google Apps Script (kết thúc bằng /exec) vào giữa hai dấu nháy.
 // Để trống thì trang vẫn chạy, chỉ không có bảng xếp hạng chung.
 const MAY_CHU='';
-const CAU_TOI_THIEU=40; // bài thi từ bao nhiêu câu trở lên mới tính vào bảng xếp hạng (phải giống số trong may-chu/Code.gs)
+const CAU_KY=40; // số câu mỗi bài trong kỳ kiểm tra (phải giống số trong may-chu/Code.gs; Thông tư không quy định số câu)
 
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],id=x=>document.getElementById(x);
 const doc=(k,m)=>{try{const v=JSON.parse(localStorage.getItem(k)||'null');return v===null?m:v}catch(e){return m}};
@@ -443,18 +448,19 @@ const gap=qs=>qs.filter(q=>st.seen[q.id]).length;
 // ---------- trang chủ
 function renderHome(){
  id('n1').max=B1.length;id('n2').max=B2.length;id('n1').value=st.n1;id('n2').value=st.n2;id('moi').value=st.moi;
- id('nh1').textContent=so(B1.length)+' câu';id('nh2').textContent=so(B2.length)+' câu';
+ id('nh1').textContent=`Ngân hàng ${so(B1.length)} câu`;id('nh2').textContent=`Ngân hàng ${so(B2.length)} câu`;
  id('cNC').textContent=so(QB.filter(isNC).length);id('cBasic').textContent=so(QB.filter(isBasic).length);id('cTopic').textContent=Object.keys(TP).length+' chủ đề, xếp thành '+NHOM.length+' nhóm';
  const w=Object.keys(st.wrong).filter(i=>byId[i]).length,s=Object.keys(st.saved).filter(i=>byId[i]).length,g=gap(QB),p=g/QB.length*100;
  id('cWrong').textContent=so(w);$('[data-mode=wrong]').disabled=!w;id('cSaved').textContent=so(s);$('[data-mode=saved]').disabled=!s;
  id('cDe').textContent=Object.entries(st.de).filter(([k,v])=>v.pass).length;
  id('cCov').textContent=so(g);id('covct').textContent=`trên ${so(QB.length)} câu trong ngân hàng đã gặp`;id('covbar').style.width=p+'%';
- const d=doc('otcc_dang',null),ok=d&&d.ids&&d.ids.every(i=>byId[i]);id('tiep').hidden=!ok;
+ const d=doc('otcc_dang',null),ok=d&&d.ids&&d.ids.every(i=>byId[i]);const k=doc('otcc_ky',null),cho2=!ok&&k&&k.kq1;id('tiep').hidden=!ok&&!cho2;
+ if(cho2){id('tiepten').textContent='Kỳ kiểm tra còn Bài 2';id('tiepct').textContent=`Bài 1 đúng ${k.kq1.ok}/${k.kq1.tot} câu, ${datBai(1,k.kq1.ok,k.kq1.tot)?'đạt':'chưa đạt'} tỷ lệ yêu cầu.`;id('lamtiep').textContent='Vào Bài 2';id('bobai').textContent='Bỏ kỳ này'}else id('bobai').textContent='Bỏ bài này';
  if(ok){const n=Object.keys(d.ans).length,het=d.exam&&Date.now()>d.end;id('tiepten').textContent=(d.exam?'Đang thi dở: ':'Đang luyện dở: ')+d.title;
   id('tiepct').textContent=`Đã làm ${n}/${d.ids.length} câu.`+(d.exam?(het?' Đã hết giờ, bấm để chấm bài.':` Đồng hồ vẫn chạy, còn ${Math.ceil((d.end-Date.now())/60000)} phút.`):'');id('lamtiep').textContent=het?'Chấm bài':'Làm tiếp'}
  veHang()}
-id('lamtiep').onclick=()=>{const d=doc('otcc_dang',null);if(d)start(Object.assign({},d,{qs:d.ids.map(i=>byId[i])}),true)};
-id('bobai').onclick=()=>hoi('Bỏ bài đang làm dở?','Các câu đã chọn trong bài này sẽ mất.','Bỏ bài','Giữ lại',()=>{localStorage.removeItem('otcc_dang');renderHome()});
+id('lamtiep').onclick=()=>{const d=doc('otcc_dang',null);if(d)start(Object.assign({},d,{qs:d.ids.map(i=>byId[i])}),true);else tiepBai2()};
+id('bobai').onclick=()=>hoi('Bỏ phần đang làm dở?','Bài này sẽ mất. Nếu đang trong kỳ kiểm tra thì cả kỳ không được tính.','Bỏ','Giữ lại',()=>{const d=doc('otcc_dang',null);if(!d||d.ky)localStorage.removeItem('otcc_ky');localStorage.removeItem('otcc_dang');renderHome()});
 id('moi').onchange=e=>{st.moi=+e.target.value;persist()};
 
 // ---------- đề mẫu
@@ -463,7 +469,7 @@ function renderDes(){const b=deBai,pool=b===1?B1:B2,n=Math.min(st['n'+b],pool.le
  $$('#debai button').forEach(x=>x.setAttribute('aria-pressed',+x.dataset.b===b));
  id('des').innerHTML=Array.from({length:N},(_,i)=>{const r=st.de[`${b}-${i+1}-${n}`];if(r&&r.pass)dat++;
   return `<button class="${r?(r.pass?'ok':'no'):''}" data-de="${b}-${i+1}" aria-label="Đề ${i+1}${r?`, cao nhất ${r.best}%${r.pass?', đã đạt':''}`:', chưa làm'}"><b class="so">${i+1}</b>${r&&r.pass?dau:''}<small>${r?r.best+'%':'Chưa làm'}</small></button>`}).join('');
- id('dect').textContent=`${n} câu mỗi đề. Đã đạt ${dat}/${N} đề.`}
+ id('dect').textContent=`${n} câu mỗi đề. Đạt tỷ lệ ${dat}/${N} đề.`}
 id('debai').onclick=e=>{const b=e.target.closest('button');if(b){deBai=+b.dataset.b;renderDes()}};
 
 // ---------- chủ đề
@@ -483,14 +489,24 @@ id('tim').oninput=renderTopics;id('cdbai').onclick=e=>{const b=e.target.closest(
 const luot=n=>st.moi?Math.min(st.moi,n):n;
 const RA={
  exam(b){const pool=b===1?B1:B2,n=Math.max(5,Math.min(pool.length,st['n'+b]));return{title:'Thi thử Bài '+b,qs:mixPick(pool,n),exam:true,b,min:b===1?60:90,need:b===1?.5:.7}},
+ ky(b){const pool=b===1?B1:B2;return{title:'Kỳ kiểm tra, Bài '+b,qs:mixPick(pool,Math.min(CAU_KY,pool.length)),exam:true,b,min:b===1?60:90,need:b===1?.5:.7}},
  de(b,i){const pool=b===1?B1:B2,n=Math.min(st['n'+b],pool.length);return{title:`Đề mẫu ${i}, Bài ${b}`,qs:seeded(pool,n,i+b*1000),exam:true,b,min:b===1?60:90,need:b===1?.5:.7,deKey:`${b}-${i}-${n}`}},
  mode(m){if(m==='new')return{title:'Trộn cả hai bài',qs:mixPick(QB,luot(QB.length))};
   const [t,qs]={nc:['Câu nâng cao',QB.filter(isNC)],basic:['Kiến thức nền',QB.filter(isBasic)],wrong:['Ôn câu đang sai',Object.keys(st.wrong).map(i=>byId[i]).filter(Boolean)],saved:['Câu đã lưu',Object.keys(st.saved).map(i=>byId[i]).filter(Boolean)]}[m];
   return{title:t,qs:pick(qs,luot(qs.length))}},
  topic(k){return{title:k.slice(2)+' (Bài '+k[0]+')',qs:pick(TP[k],luot(TP[k].length))}},
  nhom(g,b){const qs=QB.filter(q=>nhomCua(q.t)===g&&(!b||q.b===b));return{title:NHOM[g][0],qs:pick(qs,luot(qs.length))}}};
-function ra(f,...a){const lam=()=>{const c=RA[f](...a);c.lai=[f,...a];start(c)},d=doc('otcc_dang',null);
+function ra(f,...a){if(f==='ky')return moKy();const lam=()=>{const c=RA[f](...a);c.lai=[f,...a];start(c)},d=doc('otcc_dang',null);
  if(d&&d.exam&&Object.keys(d.ans).length&&Date.now()<d.end)hoi('Bạn đang thi dở một bài',`${d.title} sẽ bị bỏ nếu bắt đầu bài khác.`,'Bắt đầu bài khác','Quay lại',lam);else lam()}
+
+// ---------- kỳ kiểm tra: Bài 1 rồi Bài 2, đạt khi cả hai bài đều đạt (khoản 1 Điều 30)
+const datBai=(b,ok,tot)=>tot>0&&ok/tot>=(b===1?.5:.7);
+function vaoKy(b,ky){const c=RA.ky(b);c.ky=ky;c.lai=['ky'];start(c)}
+function moKy(){const lam=()=>{try{localStorage.removeItem('otcc_ky')}catch(e){}vaoKy(1,{ma:Date.now().toString(36)+Math.random().toString(36).slice(2,8)})},d=doc('otcc_dang',null),k=doc('otcc_ky',null);
+ if(d&&d.exam&&Object.keys(d.ans).length&&Date.now()<d.end)hoi('Bạn đang thi dở một bài',`${d.title} sẽ bị bỏ nếu vào kỳ mới.`,'Vào kỳ mới','Quay lại',lam);
+ else if(k&&k.kq1)hoi('Kỳ trước còn Bài 2','Vào kỳ mới thì kỳ trước không được tính.','Vào kỳ mới','Quay lại',lam);else lam()}
+const tiepBai2=()=>{const k=doc('otcc_ky',null);if(k)vaoKy(2,k)};
+id('vaoky').onclick=moKy;
 
 // ---------- làm bài
 let Z=null,tick=null;
@@ -562,19 +578,27 @@ function finish(){
  const tot=lam.length,ok=lam.filter(q=>Z.ans[q.id]===q.a).length,pct=Math.round(ok/tot*100),pass=Z.need?ok/tot>=Z.need:null;
  if(Z.deKey){const o=st.de[Z.deKey]||{best:0,pass:false};st.de[Z.deKey]={best:Math.max(o.best,pct),pass:o.pass||!!pass}}
  st.hist.unshift({d:new Date().toLocaleString('vi-VN'),t:Z.title,ok,tot,pass});st.hist=st.hist.slice(0,50);persist();
- let ghiHang='';
- if(pass&&MAY_CHU){if(tot<CAU_TOI_THIEU)ghiHang=`Bài dưới ${CAU_TOI_THIEU} câu không tính vào bảng xếp hạng.`;
-  else{xepGui({ma:Z.ma,b:Z.b,de:Z.deKey||'',ok,tot});ghiHang=ten?`Đã cộng một bài đạt cho ${ten} trên bảng xếp hạng.${Z.deKey?' Mỗi đề mẫu chỉ tính một lần.':''}`:'Điền tên để bài này được tính vào bảng xếp hạng.'}}
+ let kyDat=null,kyTin='';
+ if(Z.ky){const k=Object.assign({},Z.ky);
+  if(Z.b===1){k.kq1={ok,tot};ghi('otcc_ky',k)}
+  else{const k1=k.kq1||{ok:0,tot:0},d1=datBai(1,k1.ok,k1.tot);kyDat=d1&&pass;try{localStorage.removeItem('otcc_ky')}catch(e){}
+   st.hist.unshift({d:new Date().toLocaleString('vi-VN'),t:'Cả kỳ kiểm tra',ok:k1.ok+ok,tot:k1.tot+tot,pass:kyDat});persist();
+   if(kyDat&&MAY_CHU){xepGui({ma:k.ma,ok1:k1.ok,tot1:k1.tot,ok2:ok,tot2:tot});kyTin=ten?`Đã cộng một kỳ đạt cho ${ten} trên bảng xếp hạng.`:'Điền tên để kỳ này được tính vào bảng xếp hạng.'}}}
+ const dongKy=(b,o,t)=>`<div><span>Bài ${b}: cần từ ${Math.ceil(t*(b===1?.5:.7)-1e-9)} câu đúng</span><b class="phai so" style="color:var(--${datBai(b,o,t)?'dung':'sai'})">${o}/${t}, ${datBai(b,o,t)?'đạt':'chưa đạt'}</b></div>`,k1=(Z.ky&&Z.ky.kq1)||{ok:0,tot:0};
  const by={};lam.forEach(q=>{const k=NHOM[nhomCua(q.t)][0],b=by[k]=by[k]||[0,0];b[1]++;if(Z.ans[q.id]===q.a)b[0]++});
  const can=Z.need?Math.ceil(tot*Z.need-1e-9):0,sai=lam.filter(q=>Z.ans[q.id]!==q.a);
- id('v-res').innerHTML=`<div class="kqua"><div><h1 style="font-size:24px">${esc(Z.title)}</h1><p class="diem so">${ok}/${tot}</p>
- <p>${pass===null?`Đúng ${pct}% số câu đã làm.`:pass?`Đạt. Đúng ${pct}%, yêu cầu từ ${can} câu.`:`Chưa đạt. Đúng ${pct}%, cần thêm ${can-ok} câu đúng.`}</p>${ghiHang?`<p class="phu" style="margin-top:6px">${esc(ghiHang)}</p>`:''}
- <div class="dieu">${sai.length?`<button class="nut chinh" id="redo">Ôn lại ${sai.length} câu sai</button>`:''}<button class="nut ${sai.length?'vien':'chinh'}" id="again">${Z.deKey?'Làm lại đề này':'Làm lượt mới'}</button><button class="nut vien" data-v="home">Về trang chủ</button></div></div>${pass?CONDAU:''}</div>
- <section class="muc"><header><h2>Theo nhóm chủ đề</h2></header><div class="bang">${Object.entries(by).sort((x,y)=>x[1][0]/x[1][1]-y[1][0]/y[1][1]).map(([t,[a,b]])=>`<div><span>${esc(t)}</span>${thanh(a/b*100)}<b class="phai so">${a}/${b}</b></div>`).join('')}</div></section>
- <section class="muc"><header><h2>Xem lại từng câu</h2><div class="chon" id="locxem"><button data-l="sai" aria-pressed="${!!sai.length}">Câu sai</button><button data-l="het" aria-pressed="${!sai.length}">Tất cả</button></div></header><div id="xemds">${lam.map((q,i)=>{const a=Z.ans[q.id],y=a===q.a;
+ const onSai=sai.length?`<button class="nut ${Z.ky&&Z.b===1?'vien':'chinh'}" id="redo">Ôn lại ${sai.length} câu sai</button>`:'',ve='<button class="nut vien" data-v="home">Về trang chủ</button>';
+ const dau1=kyDat!==null?`<h1 style="font-size:24px">Kết quả kỳ kiểm tra</h1><p class="diem" style="color:var(--${kyDat?'dung':'muc'})">${kyDat?'Đạt':'Không đạt'}</p>
+ <p>${kyDat?'Dự đủ hai bài và cả hai bài đều đạt tỷ lệ yêu cầu.':'Phải đạt tỷ lệ yêu cầu ở cả hai bài.'}</p><div class="bang hep">${dongKy(1,k1.ok,k1.tot)}${dongKy(2,ok,tot)}</div>${kyTin?`<p class="phu" style="margin-top:10px">${esc(kyTin)}</p>`:''}`
+ :`<h1 style="font-size:24px">${esc(Z.title)}</h1><p class="diem so">${ok}/${tot}</p>
+ <p>${pass===null?`Đúng ${pct}% số câu đã làm.`:pass?`Đúng ${pct}%, đạt tỷ lệ yêu cầu của Bài ${Z.b} (từ ${can} câu).`:`Đúng ${pct}%, chưa đạt tỷ lệ yêu cầu của Bài ${Z.b}, cần thêm ${can-ok} câu đúng.`}</p>${Z.ky?`<p class="phu" style="margin-top:6px">${pass?'Còn Bài 2. Kỳ kiểm tra chỉ đạt khi cả hai bài đều đạt.':'Kỳ này không đạt nữa, nhưng bạn vẫn làm Bài 2 được để luyện.'}</p>`:''}`;
+ id('v-res').innerHTML=`<div class="kqua"><div>${dau1}
+ <div class="dieu">${Z.ky&&Z.b===1?'<button class="nut chinh" id="vao2">Vào Bài 2, 90 phút</button>':''}${onSai}${Z.ky&&Z.b===1?'':`<button class="nut ${sai.length?'vien':'chinh'}" id="again">${Z.ky?'Vào kỳ mới':Z.deKey?'Làm lại đề này':'Làm lượt mới'}</button>`}${ve}</div></div>${kyDat?CONDAU:''}</div>
+ <section class="muc"><header><h2>Theo nhóm chủ đề${kyDat!==null?', Bài 2':''}</h2></header><div class="bang">${Object.entries(by).sort((x,y)=>x[1][0]/x[1][1]-y[1][0]/y[1][1]).map(([t,[a,b]])=>`<div><span>${esc(t)}</span>${thanh(a/b*100)}<b class="phai so">${a}/${b}</b></div>`).join('')}</div></section>
+ <section class="muc"><header><h2>Xem lại từng câu${kyDat!==null?' của Bài 2':''}</h2><div class="chon" id="locxem"><button data-l="sai" aria-pressed="${!!sai.length}">Câu sai</button><button data-l="het" aria-pressed="${!sai.length}">Tất cả</button></div></header><div id="xemds">${lam.map((q,i)=>{const a=Z.ans[q.id],y=a===q.a;
   return `<details class="xem" data-y="${y?1:0}" ${y&&sai.length?'hidden':''}><summary><b>Câu ${i+1}</b><span>${esc(q.q)}</span><span class="kl ${y?'d':a===undefined?'t':''}">${y?'Đúng':a===undefined?'Bỏ trống':'Sai'}</span></summary>
   <div class="than"><div class="de">${veDe(q,null,nhanDinhDung(q))}</div><div class="opts xong">${q.o.map((o,k)=>k===q.a||k===a?`<div class="opt ${k===q.a?'ok':'no'}" style="grid-template-columns:minmax(0,1fr) auto"><span>${esc(o)}</span><small>${k===q.a?(k===a?'Bạn chọn đúng':'Đáp án đúng'):'Bạn chọn'}</small></div>`:'').join('')}</div><div class="gt">${giai(q)}</div></div></details>`}).join('')}</div></section>`;
- const lai=Z.lai;id('again').onclick=()=>lai?ra(...lai):show('home');
+ const lai=Z.lai;if(id('again'))id('again').onclick=()=>lai?ra(...lai):show('home');if(id('vao2'))id('vao2').onclick=tiepBai2;
  if(sai.length)id('redo').onclick=()=>start({title:'Ôn lại câu sai',qs:shuf(sai),lai:['mode','wrong']});
  id('locxem').onclick=e=>{const b=e.target.closest('button');if(!b)return;$$('#locxem button').forEach(x=>x.setAttribute('aria-pressed',x===b));$$('#xemds .xem').forEach(x=>x.hidden=b.dataset.l==='sai'&&x.dataset.y==='1')};
  history.replaceState(null,'','#ket-qua');show('res')}
@@ -584,7 +608,7 @@ function renderProg(){
  const g=NHOM.map((x,i)=>{const qs=QB.filter(q=>nhomCua(q.t)===i),s=qs.filter(q=>st.seen[q.id]);return[x[0],qs.length,s.length,s.filter(q=>!st.wrong[q.id]).length]});
  id('v-prog').innerHTML=`<h1>Tiến độ</h1><p class="phu" style="margin-top:8px">Đã gặp ${so(gap(QB))}/${so(QB.length)} câu, đang sai ${so(Object.keys(st.wrong).length)} câu.</p>
  <section class="muc"><header><h2>Tỷ lệ nắm chắc theo nhóm</h2></header><div class="bang">${g.map(([t,n,s,r])=>`<div><span>${esc(t)}<br><small class="phu so">Đã gặp ${so(s)}/${so(n)} câu</small></span>${thanh(s?r/s*100:0)}<b class="phai so">${s?Math.round(r/s*100)+'%':'–'}</b></div>`).join('')}</div></section>
- <section class="muc"><header><h2>Lịch sử làm bài</h2></header>${st.hist.length?`<table class="lichsu"><tr><th>Thời gian</th><th>Bài</th><th>Kết quả</th></tr>${st.hist.map(h=>`<tr><td class="so">${esc(h.d)}</td><td>${esc(h.t)}</td><td class="so"><b>${h.ok}/${h.tot}</b>${h.pass===true?' <span style="color:var(--dung)">Đạt</span>':h.pass===false?' <span class="phu">Chưa đạt</span>':''}</td></tr>`).join('')}</table>`:'<p class="phu">Chưa có lượt nào. Làm một bài thi thử hoặc một lượt luyện, kết quả sẽ hiện ở đây.</p>'}</section>
+ <section class="muc"><header><h2>Lịch sử làm bài</h2></header>${st.hist.length?`<table class="lichsu"><tr><th>Thời gian</th><th>Bài</th><th>Kết quả</th></tr>${st.hist.map(h=>`<tr><td class="so">${esc(h.d)}</td><td>${esc(h.t)}</td><td class="so"><b>${h.ok}/${h.tot}</b>${h.pass===true?' <span style="color:var(--dung)">Đạt</span>':h.pass===false?' <span class="phu">Không đạt</span>':''}</td></tr>`).join('')}</table>`:'<p class="phu">Chưa có lượt nào. Làm một bài thi thử hoặc một lượt luyện, kết quả sẽ hiện ở đây.</p>'}</section>
  <div class="dieu"><button class="nut vien" id="reset">Xóa toàn bộ tiến độ</button></div>`;
  id('reset').onclick=()=>hoi('Xóa toàn bộ tiến độ?','Câu đã gặp, câu sai, câu đã lưu, đề đã đạt và lịch sử trên trình duyệt này sẽ mất, không lấy lại được. Bảng xếp hạng không đổi.','Xóa tiến độ','Giữ lại',()=>{st={seen:{},wrong:{},saved:{},hist:[],de:{},n1:st.n1,n2:st.n2,moi:st.moi,co:st.co};persist();renderProg()})}
 
@@ -596,9 +620,9 @@ const khoa=s=>s.normalize('NFC').trim().replace(/\s+/g,' ').toLocaleLowerCase('v
 function veHang(){
  id('toiten').innerHTML=ten?`Bạn đang dùng tên <b>${esc(ten)}</b>`:'';id('doiten').textContent=ten?'Đổi tên':'Điền tên để xếp hạng';
  const ds=(hang&&hang.ds)||[],top=ds.slice(0,8),i=ten?ds.findIndex(x=>khoa(x.ten)===khoa(ten)):-1;
- const dg=(x,k)=>`<li class="${k===0?'nhat':''} ${k===i?'toi':''}"><span class="h so">${k+1}</span><span class="t">${esc(x.ten)}</span><b class="so">${so(x.dat)} bài đạt</b></li>`;
+ const dg=(x,k)=>`<li class="${k===0?'nhat':''} ${k===i?'toi':''}"><span class="h so">${k+1}</span><span class="t">${esc(x.ten)}</span><b class="so">${so(x.dat)} kỳ đạt</b></li>`;
  id('hang').hidden=!ds.length;id('hang').innerHTML=top.map(dg).join('')+(i>=8?dg(ds[i],i):'');
- id('hangtin').textContent=!MAY_CHU?'Bảng xếp hạng chưa được nối với máy chủ ghi điểm.':hangLoi||(!hang?'Đang tải bảng xếp hạng…':!ds.length?`Chưa có ai đạt bài nào. Thi đạt một bài từ ${CAU_TOI_THIEU} câu để mở đầu bảng.`:`Tính bài thi từ ${CAU_TOI_THIEU} câu trở lên.`)}
+ id('hangtin').textContent=!MAY_CHU?'Bảng xếp hạng chưa được nối với máy chủ ghi điểm.':hangLoi||(!hang?'Đang tải bảng xếp hạng…':!ds.length?'Chưa có ai đạt kỳ nào. Đạt cả hai bài trong một kỳ để mở đầu bảng.':'Một kỳ đạt là đạt cả Bài 1 và Bài 2.')}
 async function goi(body){const r=await fetch(MAY_CHU,body?{method:'POST',body:JSON.stringify(body)}:{cache:'no-store'});const j=await r.json();if(!j||!j.ok)throw Error(j&&j.loi||'lỗi');return j}
 async function taiHang(){if(!MAY_CHU)return;try{hang=await goi();hangLoi='';ghi('otcc_hang',hang)}catch(e){hangLoi=hang?'Chưa cập nhật được, đang hiện bảng lần trước.':'Không tải được bảng xếp hạng. Kiểm tra mạng rồi tải lại trang.'}if(!id('v-home').hidden)veHang()}
 // Kết quả chưa gửi được (mất mạng, chưa điền tên) được giữ lại và gửi sau
