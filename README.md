@@ -3,7 +3,7 @@
 Trang luyện thi trắc nghiệm kiểm tra kết quả tập sự hành nghề công chứng (theo Thông tư 17/2026/TT-BTP): thi thử Bài 1 và Bài 2 có đồng hồ đếm ngược, luyện theo chủ đề, ôn câu sai, xem tiến độ.
 
 - Dùng trực tuyến: https://nvanhau02071990-cell.github.io/on-tap-cong-chung/
-- Không cần đăng nhập. Tiến độ học lưu trên trình duyệt của từng người; bảng xếp hạng chỉ lưu tên tự đặt và các kỳ kiểm tra đạt.
+- Không cần đăng nhập. Tiến độ học lưu trên trình duyệt của từng người; bảng xếp hạng chỉ lưu tên tự đặt và các lần thi đạt.
 
 ## Cấu trúc
 
