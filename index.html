@@ -74,21 +74,24 @@ main.khung{padding-top:36px;padding-bottom:64px}
 .bai .nut{grid-column:1/-1;border-radius:0;min-height:62px;font-size:18px;background:var(--muc);color:var(--nen)}
 .bai .nut:hover{background:var(--but);color:var(--tren-but)}
 .bai .nut:focus-visible{outline-offset:-6px;outline-color:currentColor}
-.rieng{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:6px 14px;align-items:center;padding:14px 0;border-bottom:1px solid var(--ke)}
-.rieng label{display:flex;gap:8px;align-items:center;font-size:14px;color:var(--nhat)}
+.dau1{margin-top:14px;border-top:1px solid var(--ke)}
+.rieng{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 14px;align-items:center;padding:14px 0;border-bottom:1px solid var(--ke)}
+.rieng>div{grid-column:1/-1}.rieng label{display:flex;gap:8px;align-items:center;font-size:14px;color:var(--nhat)}
 .oso{width:74px;min-height:46px;border:1.5px solid var(--ke);border-radius:6px;background:var(--giay);padding:6px 10px;font-size:16px}
-.hangten{margin-top:14px;padding:8px 12px;background:var(--o1);color:var(--o1-chu);border-radius:6px 6px 0 0}
-.hangten.hai{background:var(--o2);color:var(--o2-chu);margin-top:20px}
+.haibang{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 32px}
+.muc>header .toila{margin:0 0 0 auto}
+.hangten{padding:8px 12px;background:var(--o1);color:var(--o1-chu);border-radius:6px 6px 0 0}
+.hangten.hai{background:var(--o2);color:var(--o2-chu)}
 .hang{padding:0;margin:0;list-style:none}
 .hang .rong{display:block;color:var(--nhat);font-size:14px;padding:12px 4px}
 .cachtinh{margin-top:14px;padding-top:12px;border-top:1px solid var(--ke);font-size:14px;color:var(--nhat)}
-.cachtinh h3{font-size:15px;color:var(--muc)}.cachtinh ul{margin:6px 0 0;padding-left:18px}.cachtinh li{margin-bottom:4px}
-.hang li{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:8px;align-items:center;min-height:42px;border-bottom:1px solid var(--ke);padding:6px 4px 6px 0}
-.hang .h{font-weight:700;color:var(--nhat);text-align:center}
-.hang .nhat .h{color:var(--giay);background:var(--dau);border-radius:50%;width:30px;height:30px;line-height:30px;justify-self:center}
+.cachtinh h3{font-size:15px;color:var(--muc)}.cachtinh ul{margin:6px 0 0;padding-left:18px}.cachtinh li{margin-bottom:4px;max-width:80ch}
+.hang li{display:flex;gap:10px;align-items:center;min-height:42px;border-bottom:1px solid var(--ke);padding:6px 4px 6px 0}
+.hang .h{flex:0 0 34px;font-weight:700;color:var(--nhat);text-align:center}
+.hang .nhat .h{color:var(--giay);background:var(--dau);border-radius:50%;flex-basis:30px;margin:0 2px;height:30px;line-height:30px}
 .hang .t{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:500}
 .hang .toi{background:var(--but-nhat)}.hang .toi .t{font-weight:700}
-.hang b{white-space:nowrap}
+.hang b{flex:none;color:var(--but);background:var(--but-nhat);border-radius:4px;padding:1px 8px;font-size:15px}.hang .toi b{background:var(--giay)}
 .toila{display:flex;flex-wrap:wrap;gap:0 14px;align-items:center;margin-top:8px}
 .viec{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;border-top:2px solid var(--muc)}
 .viec>*{padding:16px 18px 4px 0;display:block}.viec>*+*{padding-left:18px;border-left:1px solid var(--ke)}
@@ -223,7 +226,7 @@ code{font-size:.92em;background:var(--chim);padding:1px 4px;border-radius:3px;ov
 .menu button{flex:1;flex-direction:column;justify-content:center;gap:2px;padding:7px 2px;font-size:12px;min-height:58px;border-bottom:0}
 .menu button.on{border-top-color:var(--but)}.menu svg{display:block}
 .danglam .menu,.danglam .dau{display:none}
-.bai{grid-template-columns:1fr}.bai>div{padding:20px 18px;gap:14px}.rieng{grid-template-columns:minmax(0,1fr) auto}.rieng>div{grid-column:1/-1}.bai h2{min-height:0;font-size:21px}
+.bai{grid-template-columns:1fr}.bai>div{padding:20px 18px;gap:14px}.haibang{grid-template-columns:1fr}.muc>header .toila{margin-left:0;flex-basis:100%}.bai h2{min-height:0;font-size:21px}
 .viec{grid-template-columns:repeat(3,minmax(0,1fr))}.viec>*{padding:12px 10px 4px 0}.viec>*+*{padding-left:12px}.viec>:first-child{grid-column:1/-1;border-bottom:1px solid var(--ke);padding-bottom:12px}.viec>:nth-child(2){border-left:0;padding-left:0}.viec b{font-size:28px}
 .muc{margin-top:38px}.muc>header label{margin-left:0}
 .des{grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:8px}.des button{min-height:80px;padding:8px 10px}.des svg{width:28px;height:28px;right:5px;top:6px}
@@ -274,23 +277,20 @@ main#v-quiz{padding:0 0 calc(84px + env(safe-area-inset-bottom))}
 <div class="hai"><h2>Bài 2: Kỹ năng hành nghề công chứng</h2><dl><div><dt>Thời gian</dt><dd>90 phút</dd></div><div><dt>Yêu cầu</dt><dd>đúng từ 70% số câu</dd></div><div><dt>Số câu</dt><dd>40</dd></div></dl></div>
 <button class="nut" id="vaoky">Vào kỳ kiểm tra</button>
 </div>
-<div class="muc" style="margin-top:36px"><header><h2>Thi riêng từng bài</h2><span class="phu nho">Có đồng hồ, tính vào bảng xếp hạng của bài đó khi thi từ 40 câu</span></header>
-<div style="border-top:1px solid var(--ke)">
-<div class="rieng"><div><h3>Bài 1, 60 phút</h3><span class="phu" id="nh1"></span></div><label>Số câu <input class="oso so" id="n1" type="number" min="5" inputmode="numeric"></label><button class="nut vien" data-exam="1">Thi Bài 1</button></div>
-<div class="rieng"><div><h3>Bài 2, 90 phút</h3><span class="phu" id="nh2"></span></div><label>Số câu <input class="oso so" id="n2" type="number" min="5" inputmode="numeric"></label><button class="nut vien" data-exam="2">Thi Bài 2</button></div>
-</div></div>
 </section>
-<aside><h2>Bảng xếp hạng</h2>
-<h3 class="hangten">Bài 1: Pháp luật</h3><ol class="hang" id="hang1"></ol>
-<h3 class="hangten hai">Bài 2: Kỹ năng hành nghề</h3><ol class="hang" id="hang2"></ol>
-<p class="phu nho" id="hangtin" style="margin-top:10px"></p>
-<div class="toila"><span id="toiten"></span><button class="lien" id="doiten"></button></div>
+<aside class="ben-thi"><h2>Thi riêng từng bài</h2><p class="phu nho">Có đồng hồ, tính điểm xếp hạng khi thi từ 40 câu</p>
+<div class="rieng dau1"><div><h3>Bài 1, 60 phút</h3><span class="phu nho" id="nh1"></span></div><label>Số câu <input class="oso so" id="n1" type="number" min="5" inputmode="numeric"></label><button class="nut vien" data-exam="1">Thi Bài 1</button></div>
+<div class="rieng"><div><h3>Bài 2, 90 phút</h3><span class="phu nho" id="nh2"></span></div><label>Số câu <input class="oso so" id="n2" type="number" min="5" inputmode="numeric"></label><button class="nut vien" data-exam="2">Thi Bài 2</button></div>
+</aside>
+</div>
+<section class="muc"><header><h2>Bảng xếp hạng</h2><span class="phu nho" id="hangtin"></span><div class="toila"><span id="toiten"></span><button class="lien" id="doiten"></button></div></header>
+<div class="haibang"><div><h3 class="hangten">Bài 1: Pháp luật</h3><ol class="hang" id="hang1"></ol></div>
+<div><h3 class="hangten hai">Bài 2: Kỹ năng hành nghề</h3><ol class="hang" id="hang2"></ol></div></div>
 <div class="cachtinh"><h3>Cách tính điểm</h3><ul>
 <li>Mỗi lần thi đạt được 1 điểm: Bài 1 đúng từ 50% số câu, Bài 2 đúng từ 70% số câu (Thông tư 17/2026/TT-BTP).</li>
 <li>Tính cả kỳ kiểm tra, thi riêng từng bài và đề mẫu, với bài từ 40 câu trở lên.</li>
 <li>Mỗi đề mẫu chỉ tính một lần cho mỗi tên. Luyện tập xem đáp án ngay không tính điểm.</li>
-<li>Bằng điểm thì ai đạt số điểm đó trước xếp trên.</li></ul></div></aside>
-</div>
+<li>Bằng điểm thì ai đạt số điểm đó trước xếp trên.</li></ul></div></section>
 <section class="muc"><header><h2>Việc ôn của bạn</h2></header><div class="viec">
 <div><b class="so" id="cCov"></b><div class="thanh"><i id="covbar"></i></div><span class="phu nho" id="covct"></span></div>
 <button data-mode="wrong"><b class="so" id="cWrong"></b><span>Ôn câu đang sai</span></button>
@@ -637,7 +637,7 @@ function veHang(){
  let co=0;
  [1,2].forEach(b=>{const ds=(hang&&hang.ds&&hang.ds[b])||[],i=ten?ds.findIndex(x=>khoa(x.ten)===khoa(ten)):-1;co+=ds.length;
   const dg=(x,k)=>`<li class="${k===0?'nhat':''} ${k===i?'toi':''}"><span class="h so">${k+1}</span><span class="t">${esc(x.ten)}</span><b class="so">${so(x.dat)} điểm</b></li>`;
-  id('hang'+b).innerHTML=ds.length?ds.slice(0,5).map(dg).join('')+(i>=5?dg(ds[i],i):''):`<li class="rong">Chưa có ai đạt Bài ${b}</li>`});
+  id('hang'+b).innerHTML=ds.length?ds.slice(0,10).map(dg).join('')+(i>=10?dg(ds[i],i):''):`<li class="rong">Chưa có ai đạt Bài ${b}</li>`});
  id('hangtin').textContent=!MAY_CHU?'Bảng xếp hạng chưa được nối với máy chủ ghi điểm.':hangLoi||(hang?'':'Đang tải bảng xếp hạng…');id('hangtin').hidden=!id('hangtin').textContent}
 async function goi(body){const r=await fetch(MAY_CHU,body?{method:'POST',body:JSON.stringify(body)}:{cache:'no-store'});const j=await r.json();if(!j||!j.ok)throw Error(j&&j.loi||'lỗi');return j}
 async function taiHang(){if(!MAY_CHU)return;try{hang=await goi();hangLoi='';ghi('otcc_hang',hang)}catch(e){hangLoi=hang?'Chưa cập nhật được, đang hiện bảng lần trước.':'Không tải được bảng xếp hạng. Kiểm tra mạng rồi tải lại trang.'}if(!id('v-home').hidden)veHang()}
